@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wochenplan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-black: #000000;
+            --color-white: #ffffff;
+            --color-gray: #f5f5f5;
+            --color-text: #000000;
+            --color-border: #e0e0e0;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--color-white);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        .header {
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 2rem;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-bottom: 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-tabs button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-tabs button.active {
+            color: var(--color-black);
+            border-bottom: 1px solid var(--color-black);
+            padding-bottom: 4px;
+        }
+
+        .nav-tabs button:hover {
+            color: var(--color-black);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background-color: var(--color-gray);
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border-left: 1px solid var(--color-border);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .quote-text {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #666;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* Weekly Plan Table */
+        .weekly-plan {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .weekly-plan th {
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0.5rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .weekly-plan td {
+            padding: 1.5rem 0.5rem;
+            border-bottom: 1px solid var(--color-border);
+            vertical-align: top;
+        }
+
+        .day-column {
+            width: 15%;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .meal-column {
+            width: 17.5%;
+        }
+
+        .meal-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--color-border);
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--color-white);
+            color: var(--color-text);
+        }
+
+        .meal-input:focus {
+            outline: none;
+            border-color: var(--color-black);
+        }
+
+        /* Ingredients Tab */
+        .ingredients-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .ingredients-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--color-text);
+            background-color: var(--color-white);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-black);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--color-black);
+            background-color: var(--color-white);
+            color: var(--color-black);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+
+        button.secondary {
+            border-color: #ccc;
+            color: #666;
+        }
+
+        button.secondary:hover {
+            background-color: #f0f0f0;
+            color: var(--color-black);
+            border-color: var(--color-black);
+        }
+
+        /* Shopping List */
+        .shopping-list {
+            max-width: 600px;
+        }
+
+        .shopping-list-title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .list-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.95rem;
+        }
+
+        .item-name {
+            flex: 1;
+        }
+
+        .item-from {
+            font-size: 0.8rem;
+            color: #999;
+            margin-left: 1rem;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: var(--color-black);
+        }
+
+        .empty-message {
+            padding: 2rem;
+            color: #999;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .print-button {
+            margin-top: 2rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: var(--color-white);
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+                min-height: auto;
+            }
+
+            .header,
+            .nav-tabs,
+            .quote-section,
+            .ingredients-section,
+            .form-group,
+            .button-group,
+            .print-button,
+            button {
+                display: none !important;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+
+            .weekly-plan {
+                margin-bottom: 0;
+            }
+
+            .weekly-plan th,
+            .weekly-plan td {
+                padding: 0.75rem 0.5rem;
+                border-color: #000;
+            }
+
+            .shopping-list {
+                max-width: 100%;
+            }
+
+            .shopping-list-title {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .list-item {
+                page-break-inside: avoid;
+                border-bottom: 1px solid #000;
+                padding: 0.5rem 0;
+            }
+
+            .item-from {
+                display: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .title {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .ingredients-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .weekly-plan {
+                font-size: 0.85rem;
+            }
+
+            .weekly-plan th,
+            .weekly-plan td {
+                padding: 1rem 0.25rem;
+            }
+
+            .meal-input {
+                font-size: 0.85rem;
+                padding: 0.4rem;
+            }
+
+            button {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Wochenplan</h1>
+            <div class="nav-tabs">
+                <button class="nav-btn active" data-tab="weekly">Wochenplan</button>
+                <button class="nav-btn" data-tab="ingredients">Zutaten & Einkaufsliste</button>
+            </div>
+        </div>
+
+        <!-- Tab 1: Weekly Plan -->
+        <div id="weekly" class="tab-content active">
+            <div class="quote-section">
+                <div class="quote-text" id="quote">Kochen ist Liebe.</div>
+            </div>
+
+            <table class="weekly-plan">
+                <thead>
+                    <tr>
+                        <th>Tag</th>
+                        <th>Mittagessen</th>
+                        <th>Kocht</th>
+                        <th>Abendessen</th>
+                        <th>Kocht</th>
+                    </tr>
+                </thead>
+                <tbody id="weekly-tbody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tab 2: Ingredients & Shopping List -->
+        <div id="ingredients" class="tab-content">
+            <div class="ingredients-section">
+                <!-- Add Ingredients Form -->
+                <div>
+                    <h2 style="font-size: 1.1rem; font-weight: 400; margin-bottom: 2rem; letter-spacing: -0.2px;">Zutaten erfassen</h2>
+                    <form id="ingredients-form" class="ingredients-form">
+                        <div class="form-group">
+                            <label for="dish-name">Gericht</label>
+                            <input type="text" id="dish-name" placeholder="z.B. Spaghetti Carbonara" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ingredients-list">Zutaten (zeilenweise)</label>
+                            <textarea id="ingredients-list" placeholder="z.B.&#10;Spaghetti&#10;Eier&#10;Speck&#10;Parmesan" required></textarea>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit">Speichern</button>
+                            <button type="reset" class="secondary">Löschen</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Shopping List -->
+                <div>
+                    <h2 class="shopping-list-title">Einkaufsliste</h2>
+                    <div class="shopping-list">
+                        <div id="shopping-items" class="list-items">
+                            <div class="empty-message">Noch keine Zutaten erfasst</div>
+                        </div>
+                        <button class="print-button" onclick="window.print()">Drucken</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Management
+        const STORAGE_KEYS = {
+            WEEKLY_PLAN: 'weeklyPlan',
+            INGREDIENTS: 'ingredients'
+        };
+
+        const DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+        const COOKS = ['Sophie', 'Patrick'];
+        const QUOTES = [
+            'Kochen ist Liebe.',
+            'Gutes Essen schafft gute Laune.',
+            'In der Küche beginnt das Abenteuer.',
+            'Gemeinsames Essen, gemeinsame Zeit.',
+            'Frische Zutaten, glückliche Momente.',
+            'Einfach gut essen, einfach zusammen sein.',
+            'Kochen heißt, mit dem Herzen denken.',
+            'Das Beste kommt aus der eigenen Küche.'
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeWeeklyPlan();
+            updateQuote();
+            setupTabNavigation();
+            setupIngredientsForm();
+            updateShoppingList();
+
+            // Change quote every 5 minutes
+            setInterval(updateQuote, 5 * 60 * 1000);
+        });
+
+        // Tab Navigation
+        function setupTabNavigation() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabName = btn.dataset.tab;
+                    
+                    document.querySelectorAll('.tab-content').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    document.querySelectorAll('.nav-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+
+                    document.getElementById(tabName).classList.add('active');
+                    btn.classList.add('active');
+                });
+            });
+        }
+
+        // Weekly Plan
+        function initializeWeeklyPlan() {
+            const tbody = document.getElementById('weekly-tbody');
+            tbody.innerHTML = '';
+
+            const plan = getWeeklyPlan();
+
+            DAYS.forEach((day, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="day-column">${day}</td>
+                    <td class="meal-column">
+                        <input type="text" class="meal-input lunch" data-day="${index}" placeholder="Gericht">
+                    </td>
+                    <td class="meal-column">
+                        <select class="meal-input lunch-cook" data-day="${index}">
+                            <option value="">-</option>
+                            ${COOKS.map(cook => `<option value="${cook}">${cook}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="meal-column">
+                        <input type="text" class="meal-input dinner" data-day="${index}" placeholder="Gericht">
+                    </td>
+                    <td class="meal-column">
+                        <select class="meal-input dinner-cook" data-day="${index}">
+                            <option value="">-</option>
+                            ${COOKS.map(cook => `<option value="${cook}">${cook}</option>`).join('')}
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(row);
+
+                const dayPlan = plan[index] || {};
+                row.querySelector('.lunch').value = dayPlan.lunch || '';
+                row.querySelector('.lunch-cook').value = dayPlan.lunchCook || '';
+                row.querySelector('.dinner').value = dayPlan.dinner || '';
+                row.querySelector('.dinner-cook').value = dayPlan.dinnerCook || '';
+            });
+
+            // Add listeners
+            document.querySelectorAll('.meal-input').forEach(input => {
+                input.addEventListener('change', saveWeeklyPlan);
+            });
+        }
+
+        function getWeeklyPlan() {
+            const data = localStorage.getItem(STORAGE_KEYS.WEEKLY_PLAN);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveWeeklyPlan() {
+            const plan = [];
+            DAYS.forEach((_, index) => {
+                plan.push({
+                    lunch: document.querySelector(`.lunch[data-day="${index}"]`).value,
+                    lunchCook: document.querySelector(`.lunch-cook[data-day="${index}"]`).value,
+                    dinner: document.querySelector(`.dinner[data-day="${index}"]`).value,
+                    dinnerCook: document.querySelector(`.dinner-cook[data-day="${index}"]`).value
+                });
+            });
+            localStorage.setItem(STORAGE_KEYS.WEEKLY_PLAN, JSON.stringify(plan));
+        }
+
+        // Quote System
+        function updateQuote() {
+            const randomQuote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            document.getElementById('quote').textContent = randomQuote;
+        }
+
+        // Ingredients & Shopping List
+        function setupIngredientsForm() {
+            document.getElementById('ingredients-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const dishName = document.getElementById('dish-name').value.trim();
+                const ingredientsList = document.getElementById('ingredients-list').value.trim();
+
+                if (!dishName || !ingredientsList) return;
+
+                const ingredients = ingredientsList.split('\n').map(item => item.trim()).filter(item => item);
+                const existing = getIngredients();
+
+                existing.push({
+                    dish: dishName,
+                    ingredients: ingredients
+                });
+
+                localStorage.setItem(STORAGE_KEYS.INGREDIENTS, JSON.stringify(existing));
+                document.getElementById('ingredients-form').reset();
+                updateShoppingList();
+            });
+        }
+
+        function getIngredients() {
+            const data = localStorage.getItem(STORAGE_KEYS.INGREDIENTS);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function updateShoppingList() {
+            const ingredients = getIngredients();
+            const container = document.getElementById('shopping-items');
+            
+            if (ingredients.length === 0) {
+                container.innerHTML = '<div class="empty-message">Noch keine Zutaten erfasst</div>';
+                return;
+            }
+
+            // Consolidate ingredients
+            const consolidated = {};
+            ingredients.forEach(item => {
+                item.ingredients.forEach(ing => {
+                    if (!consolidated[ing.toLowerCase()]) {
+                        consolidated[ing.toLowerCase()] = {
+                            name: ing,
+                            dishes: []
+                        };
+                    }
+                    consolidated[ing.toLowerCase()].dishes.push(item.dish);
+                });
+            });
+
+            // Render list
+            container.innerHTML = Object.values(consolidated).map(item => `
+                <div class="list-item">
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-from">${item.dishes.join(', ')}</span>
+                    <button class="delete-btn" onclick="deleteIngredient('${item.name.toLowerCase()}')">×</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteIngredient(ingredientName) {
+            const ingredients = getIngredients();
+            const updated = ingredients.map(item => ({
+                ...item,
+                ingredients: item.ingredients.filter(ing => ing.toLowerCase() !== ingredientName)
+            })).filter(item => item.ingredients.length > 0);
+
+            localStorage.setItem(STORAGE_KEYS.INGREDIENTS, JSON.stringify(updated));
+            updateShoppingList();
+        }
+    </script>
+</body>
+</html>
